@@ -1,0 +1,202 @@
+/* Press kit: quiet, quick to read. The privacy page and the "not found" page use the same frame */
+.top, footer { padding-inline: max(var(--pad), 50% - 680px + var(--pad)); }
+.kit { padding: 0 var(--pad) 60px; max-width: 1360px; margin: auto; }
+.title, #photos h2, #resources h2 { margin-bottom: 30px; }
+/* A title with its copy button after the last word. The button takes no space, so the words are exactly in the middle, and the free
+   space at the right keeps it on the line of the last word */
+.title { padding-inline: 52px; line-height: 1; text-align: center; text-wrap: balance; }
+.title :is(h1, h2) { display: inline; }
+.title .tool { position: relative; top: -.2em; margin: -8px -52px -8px 8px; vertical-align: middle; } /* -.2em: at the middle of the capitals */
+.kit section { padding-top: clamp(60px, 6.5vw, 96px); }
+/* The first title is over the full width, above the text and the photo */
+.kit .intro { padding-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 0 clamp(28px, 4vw, 64px); align-items: center; }
+.intro > .title { grid-column: 1 / -1; }
+.opening { display: block; margin-bottom: .5em; font-family: Cormorant, Georgia, serif; font-size: clamp(27px, 2.3vw, 34px); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.keep { white-space: nowrap; }
+/* The facts have no title: their copy button is below them, at the right edge */
+#facts > .tool { display: flex; margin: 8px -9px -8px auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); }
+dl { display: grid; grid-template-columns: 9em 1fr; gap: 8px 20px; align-content: start; }
+dt { color: var(--ash); }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+/* A record: the cover with the links below it, the text, the tracks and the credits beside it */
+.song { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.song dl { margin: 22px 0; }
+.song .icons.named { grid-template-columns: repeat(3, 1fr); justify-content: stretch; }
+.watch { margin-top: 20px; }
+.watch svg { width: 13px; height: 16px; margin-right: 12px; vertical-align: -1px; }
+/* A record without a cover */
+.temp { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 16px; text-align: center; line-height: 1.1; background: radial-gradient(#4a0a10, #0d0b0b 70%); }
+.temp .logo { width: 50%; }
+.temp small { font-size: 16px; color: var(--ash); }
+.tracks { list-style: decimal; padding-left: 1.3em; margin: 10px 0 14px; }
+summary { width: fit-content; padding: 6px 0; font-weight: 600; cursor: pointer; }
+summary:hover { text-decoration: underline; text-underline-offset: 5px; }
+details dl { margin: 10px 0 0; }
+/* The notice for the press, below the title of the album */
+.offer a { white-space: nowrap; }
+.offer { width: fit-content; max-width: 100%; margin: 0 auto 36px; padding: 9px 22px 11px; border: 1px solid var(--blood); border-radius: 12px; background: #1a1817; font-size: .87em; line-height: 1.35; text-align: center; text-wrap: balance; }
+
+.files { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+.files + .files { margin-top: 28px; }
+.files.faces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* 3 covers and 2 logos: 1 row */
+@media (min-width: 1200px) { .files.covers:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+#photos h2 + p { max-width: none; margin-bottom: 26px; text-align: center; text-wrap: balance; }
+.files .box { position: relative; aspect-ratio: 3/2; overflow: hidden; }
+.files .box .zoom { position: absolute; inset: 0; display: grid; place-items: center; }
+.files .box img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.files .box .logo { width: 62%; }
+.files .box.whole img { object-fit: contain; background: var(--soot); }
+.faces img { aspect-ratio: 2/3; object-fit: cover; }
+.on-light { background: var(--bone); color: #000; }
+.on-dark { background: var(--soot); color: #fff; }
+.files p { line-height: 1.3; }
+.files .line { display: flex; justify-content: space-between; gap: 4px; margin-top: 10px; }
+.files .line .tool { margin: -6px -9px 0 0; }
+.files .line > span { white-space: nowrap; }
+.files .line span .tool { margin: -6px 0 0 14px; }
+.everything { align-items: center; }
+.everything p { max-width: none; line-height: 1.3; text-wrap: balance; }
+.everything .btn { flex: none; min-width: 0; padding: 12px 22px; line-height: 0; }
+.everything .btn:disabled { background: var(--soot); color: var(--ash); cursor: default; }
+.everything:has(:disabled) p { color: var(--ash); }
+/* The downloads: 1 group in the middle, with the buttons in 1 line below each other */
+#resources .btns { flex-wrap: nowrap; width: min(100%, 800px); margin-inline: auto; }
+.btns + .btns { margin-top: 12px; }
+#press, #contact { text-align: center; }
+#press p { margin-inline: auto; }
+.mail { justify-content: center; font-size: clamp(26px, 2.4vw, 36px); font-weight: 400; }
+#contact .icons { justify-content: center; margin: 16px 0 0; }
+
+/* The viewer: a click on a picture opens it over the page (epk.js) */
+.zoom { display: block; cursor: zoom-in; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; overflow: hidden; background: #000; color: var(--bone); cursor: zoom-out; }
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: none; }
+.viewer img { width: 100vw; height: 100dvh; padding: clamp(10px, 3vw, 40px); object-fit: contain; background: center / contain no-repeat content-box; }
+.viewer .logo-large { width: min(90vw, 1100px); height: auto; max-height: 80dvh; }
+.viewer .on-light { background-color: var(--bone); background-clip: border-box; }
+.viewer button { position: absolute; z-index: 1; top: 12px; right: 12px; width: 52px; height: 52px; padding: 0; border: 0; display: grid; place-items: center; background: var(--soot); color: inherit; cursor: pointer; }
+.viewer button:hover { background: var(--blood); }
+.viewer svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 2; }
+html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* The page for a journalist with a code: everything in the middle, and as low as possible, so that all of it is visible without a
+   scroll on most screens. The 2 pictures follow the height of the screen. The picture at the top fades into the painting hand behind the page */
+.behind { position: fixed; inset: 0; z-index: -1; height: 100%; object-fit: cover; object-position: 40% 100%; opacity: .36; mask-image: linear-gradient(#0000 8%, #000 70%); }
+.banner { width: 100%; max-width: min(975px, 88svh); margin: 0 auto; overflow: hidden; opacity: .72; mask-image: linear-gradient(90deg, #0000, #000 16%, #000 84%, #0000); }
+.banner img { mask-image: linear-gradient(#000 45%, #0000); }
+.listen { width: 100%; margin-block: 0; padding-block: 0; line-height: 1.35; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.listen :is(img, .temp) { width: clamp(140px, 21.5svh, 340px); }
+.listen .temp { padding: 8px; }
+.listen .temp :is(span, small) { display: none; } /* the title is below it */
+.listen h1 { margin: 10px 0 2px; font-size: min(var(--title), 7vw); } /* 1 line, also on a phone */
+.listen p + p { margin-top: .4em; }
+.listen .steps { margin: 10px 0 14px; padding-left: 1.3em; list-style: decimal; text-align: left; }
+.listen .btn { margin-bottom: 12px; padding-block: 12px 14px; }
+.listen #contact { padding-top: 14px; }
+.listen #contact .icons { margin-top: 2px; }
+/* The footer is at the bottom of the window, also on a high screen. Its space below is smaller only on a low screen */
+body:has(.listen, .links) { min-height: 100svh; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); }
+body:has(.links) { grid-template-rows: 1fr auto; }
+body:has(.listen, .links) footer { padding-block: 6px clamp(14px, 12svh - 80px, 40px); gap: 4px 16px; }
+.listen h2 { margin-bottom: 2px; font-size: inherit; line-height: inherit; letter-spacing: 0; text-transform: none; } /* as the text, not as a title */
+.listen .mail { position: relative; width: fit-content; margin-inline: auto; }
+.listen .mail .tool { position: absolute; left: 100%; } /* takes no space: the address is exactly in the middle */
+
+/* The page with all links: made for a phone, 1 narrow column of dark glass on the blurred hand. The buttons are only clear, without a
+   blur of their own: a blur over moving smoke costs battery */
+.blurred { position: fixed; z-index: -2; inset: 0; height: 100lvh; overflow: hidden; background: radial-gradient(120% 50% at 50% 0, #2a0a0d, #0000); }
+/* The hand is at 70% of the height of the screen, behind the buttons. The picture always reaches both edges */
+.blurred img { --width: max(850px, 132vw); position: absolute; left: calc(50% - .38 * var(--width)); top: calc(70svh - .393 * var(--width)); width: var(--width); -webkit-mask-image: linear-gradient(#0000, #000 45%, #000 80%, #0000); mask-image: linear-gradient(#0000, #000 45%, #000 80%, #0000); }
+.links { --button: 18px; --block: 22px; --cover: 14px; width: min(100%, 480px); margin-inline: auto; padding: clamp(14px, 3svh, 40px) 20px 0; }
+.links.square { --button: 0px; --block: 0px; --cover: 0px; }
+.links.pill { --button: 28px; }
+.links h1 { line-height: 0; }
+.links h1 a { display: inline-block; }
+.links h1 .logo { width: clamp(104px, 15svh, 160px); }
+/* 1 release is 1 block: the video with its music services */
+.release { margin-top: clamp(12px, 2.3svh, 24px); border-radius: var(--block); overflow: hidden; background: linear-gradient(160deg, #ffffff24, #ffffff0d), #000000a6; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.release .video { position: relative; display: block; }
+.release .video img { aspect-ratio: 16/9; object-fit: cover; }
+.release .play { position: absolute; inset: 0; margin: auto; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: #a80f1ce6; box-shadow: 0 0 34px #a80f1c99; transition: scale .2s; }
+/* The title is on the picture, which becomes dark behind it */
+.release .name { position: absolute; inset: 0 0 auto; padding: 12px 18px 44px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; line-height: 1.1; background: linear-gradient(#000000d9, #0000); }
+.release .name strong { font-size: 25px; }
+.release .name small { flex: none; font-size: 18px; color: #d6d0cc; }
+.release .video:hover .play { scale: 1.08; }
+.release .play svg { width: 17px; margin-left: 4px; fill: #fff; }
+.services { display: flex; padding: 4px 6px; }
+.services a { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; gap: 5px; padding: 8px 0 9px; font-size: clamp(13.5px, 4.1vw, 17px); line-height: 1.1; text-decoration: none; }
+.services svg { width: 27px; height: 27px; fill: currentColor; }
+.release .head, .release summary { display: flex; align-items: center; gap: 16px; padding: 10px 16px 10px 10px; line-height: 1.15; }
+.release :where(.head, summary) :is(img, .temp) { flex: none; width: 96px; border-radius: var(--cover); }
+.release .temp { padding: 6px; }
+.release .temp :is(span, small) { display: none; } /* too small to read: the title is beside it */
+.release strong { display: block; font-size: 28px; font-weight: 600; }
+.release :is(.head, summary) small { font-size: 18px; color: var(--ash); }
+.release summary { width: 100%; list-style: none; }
+.release summary::-webkit-details-marker { display: none; }
+.release summary:hover { text-decoration: none; }
+.release summary :is(img, .temp) { width: 60px; }
+.release summary strong { font-size: 24px; }
+.release summary .symbol { rotate: 90deg; transition: rotate .2s; }
+.release[open] summary .symbol { rotate: -90deg; }
+.links nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: clamp(12px, 2.3svh, 24px); }
+.links nav a { display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 4px 16px 6px 20px; border-radius: var(--button); font-weight: 600; text-decoration: none; background: linear-gradient(100deg, #8c0b1680, #ffffff1a 62%), #000000a6; box-shadow: inset 0 0 0 1px #ffffff1f; transition: box-shadow .2s; }
+/* The words are exactly in the middle of the button: the icon and its space are 10px wider than the arrow */
+.links nav span { flex: 1; min-width: 0; padding-right: 10px; line-height: 1.1; letter-spacing: .02em; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
+.links nav small { display: block; font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #d6d0cc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 350px) { .links nav span { font-size: .8em; } } /* "Shows and tickets" stays in 1 line */
+.links nav .red { background: linear-gradient(100deg, var(--blood-light), var(--blood)); }
+.links nav .outline { background: #000000a6; box-shadow: inset 0 0 0 1.5px #ffffff8c; }
+.links nav .light { background: var(--bone); color: #000; }
+.links nav .red small { color: inherit; }
+.links nav .light small { color: #3d3734; }
+.links nav a:hover { box-shadow: inset 0 0 0 1px #ffffff80; }
+.links nav .outline:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+.links nav .light:hover { background: #fff; }
+.links h2 { margin-top: clamp(16px, 2.8svh, 28px); font-size: 24px; overflow-wrap: anywhere; }
+.links h2 + nav { margin-top: 10px; }
+/* 2 side by side: no arrow, so that the words have space. The last one of an odd number has the full width */
+.links .half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.links .half a { gap: 10px; padding-inline: 14px; }
+.links .half a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.links .half span { padding-right: 0; font-size: min(20px, 4.9vw); }
+.links .half small { white-space: normal; }
+.links .half .symbol:last-child, .links .half .symbol:empty { display: none; }
+@media (max-width: 350px) { .links .half .symbol { display: none; } } /* a longer word stays in 1 line */
+.symbol { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:is(nav a, summary) > .symbol:last-child { width: 20px; margin-left: auto; opacity: .6; }
+.links > .icons { justify-content: center; gap: min(6px, 1vw); margin: 12px 0 0; }
+
+/* The pages with only text: large titles at the left edge */
+.text { padding-top: clamp(24px, 3vw, 44px); min-height: 70svh; }
+.text :is(h1, h2) { font-weight: 600; line-height: 1; letter-spacing: 0; text-transform: none; text-align: left; }
+.text h1 { margin-bottom: 22px; font-size: clamp(46px, 5.4vw, 80px); }
+.text :is(.steps, .problems) { padding-left: 1.3em; max-width: 58ch; }
+.text .steps { list-style: decimal; }
+.text .problems { margin-top: .8em; list-style: disc; }
+.text li + li, .text :is(ol, ul) + p { margin-top: .4em; }
+.text h2 { font-size: 30px; margin: 34px 0 10px; }
+
+@media (max-width: 820px) {
+  .banner img { width: 128%; margin-left: -14%; } /* the faces and the logo a little larger */
+  .kit .intro, .two, .song { grid-template-columns: minmax(0, 1fr); }
+  .kit .two { gap: 8px; }
+  .kit .two .title { margin-top: 20px; }
+  .intro > .title { order: -2; }
+  .intro > figure { order: -1; margin-bottom: 26px; }
+  .files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .files.faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The download icons of a row have the same height, also when a name needs 2 lines */
+  .files li { display: flex; flex-direction: column; }
+  .files .line { flex: 1; flex-direction: column; align-items: start; gap: 0; }
+  .files .line .tool { margin: 0 0 0 -9px; }
+  .files .line span .tool { margin: 0 14px 0 0; }
+  .files.faces p { font-size: clamp(15px, 4.6vw, 21px); }
+  dl { grid-template-columns: 6em 1fr; gap: 8px 14px; }
+  dt, dd { line-height: 1.3; }
+}
